@@ -113,68 +113,28 @@
 
       <!-- 下方三栏布局 -->
       <div class="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex">
-        <!-- 左侧：模版原文件 -->
-        <div 
-          :class="[ 
-            'border-r border-gray-100 flex flex-col transition-all duration-300', 
-            isLeftTemplateHidden ? 'w-0 hidden' : 'w-1/3'
-          ]"
-        >
-          <div class="flex items-center justify-between p-4 border-b border-gray-100 bg-gray-50">
-            <div class="flex items-center space-x-3">
-              <h3 class="font-medium text-gray-800">模版原文件</h3>
-            </div>
-            <button 
-              class="text-gray-400 hover:text-gray-600 transition-all duration-300"
-              @click="isLeftTemplateHidden = true"
-            >
-              ✕
-            </button>
-          </div>
-          <div class="flex-1 p-4 overflow-auto">
-            <div v-if="selectedFileData" class="space-y-4">
-              <div class="bg-gray-50 rounded-lg p-4">
-                <h4 class="font-medium text-gray-800 mb-2">{{ selectedFileData.name }}</h4>
-                <div class="text-sm text-gray-600 space-y-2">
-                  <p>项目名称：某城市智能交通系统建设项目</p>
-                  <p>招标方：市政府交通局</p>
-                  <p>发布日期：2024年4月1日</p>
-                  <div class="mt-4 border-t border-gray-200 pt-4">
-                    <p class="text-gray-500 text-xs">这是招标文件的原始内容...</p>
-                    <p class="text-gray-500 text-xs mt-2">请根据招标文件要求编写投标文件。</p>
-                    <p class="text-gray-500 text-xs mt-2">重点关注技术方案和报价部分。</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div v-else class="flex items-center justify-center h-full text-gray-400">
-              <div class="text-center">
-                <div class="text-4xl mb-2">📄</div>
-                <p>请选择文件查看原模版</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 中间：AI生成后文件预览 -->
+        <!-- 左侧：AI生成后文件预览 -->
         <div :class="[ 
           'border-r border-gray-100 flex flex-col transition-all duration-300', 
-          isLeftTemplateHidden ? 'w-2/3' : 'w-1/2'
+          isRightTemplateHidden ? 'w-full' : 'w-1/2'
         ]">
           <div class="flex items-center justify-between p-4 border-b border-gray-100 bg-gray-50">
             <div class="flex items-center space-x-3">
               <h3 class="font-medium text-gray-800">AI生成文件预览</h3>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-sm text-success flex items-center">
+                <span class="mr-1">✓</span> 已生成
+              </span>
               <button 
-                v-if="isLeftTemplateHidden"
-                class="text-primary hover:text-primary/80 transition-all duration-300 text-sm flex items-center"
-                @click="isLeftTemplateHidden = false"
+                v-if="!isRightTemplateHidden"
+                class="text-gray-400 hover:text-gray-600 transition-all duration-300"
+                @click="isRightTemplateHidden = true"
+                title="隐藏原文件"
               >
-                <span class="mr-1">◀</span> 展开原文件
+                ▶
               </button>
             </div>
-            <span class="text-sm text-success flex items-center">
-              <span class="mr-1">✓</span> 已生成
-            </span>
           </div>
           <div class="flex-1 p-4 overflow-auto">
             <div v-if="selectedFileData" class="space-y-4">
@@ -241,13 +201,64 @@
           </div>
         </div>
 
+        <!-- 右侧：模版原文件（可隐藏） -->
+        <div 
+          :class="[ 
+            'border-r border-gray-100 flex flex-col transition-all duration-300', 
+            isRightTemplateHidden ? 'w-0 hidden' : 'w-1/3'
+          ]"
+        >
+          <div class="flex items-center justify-between p-4 border-b border-gray-100 bg-gray-50">
+            <div class="flex items-center space-x-3">
+              <h3 class="font-medium text-gray-800">模版原文件</h3>
+            </div>
+            <button 
+              class="text-gray-400 hover:text-gray-600 transition-all duration-300"
+              @click="isRightTemplateHidden = true"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="flex-1 p-4 overflow-auto">
+            <div v-if="selectedFileData" class="space-y-4">
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h4 class="font-medium text-gray-800 mb-2">{{ selectedFileData.name }}</h4>
+                <div class="text-sm text-gray-600 space-y-2">
+                  <p>项目名称：某城市智能交通系统建设项目</p>
+                  <p>招标方：市政府交通局</p>
+                  <p>发布日期：2024年4月1日</p>
+                  <div class="mt-4 border-t border-gray-200 pt-4">
+                    <p class="text-gray-500 text-xs">这是招标文件的原始内容...</p>
+                    <p class="text-gray-500 text-xs mt-2">请根据招标文件要求编写投标文件。</p>
+                    <p class="text-gray-500 text-xs mt-2">重点关注技术方案和报价部分。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div v-else class="flex items-center justify-center h-full text-gray-400">
+              <div class="text-center">
+                <div class="text-4xl mb-2">📄</div>
+                <p>请选择文件查看原模版</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- 右侧：AI对话框 -->
         <div :class="[ 
           'flex flex-col transition-all duration-300', 
-          isLeftTemplateHidden ? 'w-1/3' : 'w-1/6'
+          isRightTemplateHidden ? 'w-1/3' : 'w-1/6'
         ]">
           <div class="flex items-center justify-between p-4 border-b border-gray-100 bg-gray-50">
             <h3 class="font-medium text-gray-800">AI助手</h3>
+            <button 
+              v-if="isRightTemplateHidden"
+              class="text-primary hover:text-primary/80 transition-all duration-300 text-sm flex items-center"
+              @click="isRightTemplateHidden = false"
+              title="展开原文件"
+            >
+              <span class="mr-1">◀</span> 原文件
+            </button>
           </div>
           
           <!-- 选择元素按钮 -->
@@ -455,7 +466,7 @@ const aiMessage = ref('')
 const isSelectingElement = ref(false)
 const selectedElement = ref(null)
 const isStarItemsExpanded = ref(false)
-const isLeftTemplateHidden = ref(false)
+const isRightTemplateHidden = ref(false)
 const activeTab = ref('writing') // 'writing' or 'star'
 const selectedStarItem = ref(null)
 
